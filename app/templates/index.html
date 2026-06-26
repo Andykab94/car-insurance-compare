@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🚗 车险对比工具</h1>
+<p>选择车型和需要的险种，对比各保险公司报价。</p>
+
+<form action="/compare" method="get">
+    <fieldset>
+        <legend>📋 车辆信息</legend>
+        <label>
+            车型分类
+            <select name="vehicle_type_id" required>
+                <option value="">-- 请选择 --</option>
+                {% for vt in vehicle_types %}
+                <option value="{{ vt.id }}">{{ vt.category }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            车辆购买价格（元）
+            <input type="number" name="car_price" placeholder="例如 150000" min="0" step="1000">
+        </label>
+    </fieldset>
+
+    <fieldset>
+        <legend>🛡️ 商业险选择</legend>
+        {% for c in all_coverages %}
+        <label>
+            <input type="checkbox" name="coverage" value="{{ c }}" checked>
+            {{ c }}
+        </label>
+        {% endfor %}
+    </fieldset>
+
+    <button type="submit">🔍 对比报价</button>
+</form>
+
+<hr>
+<p><small>💡 当前数据为示例数据，实际使用前请更新爬虫数据源。</small></p>
+<p><a href="/admin/scrape" role="button" class="secondary outline">⚙️ 数据管理</a></p>
+{% endblock %}

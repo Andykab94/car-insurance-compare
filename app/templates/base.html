@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>车险对比工具</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <style>
+        main.container { max-width: 900px; margin-top: 2rem; }
+        table.compare td:first-child { font-weight: bold; }
+        .best-price { color: var(--pico-color-green-500); font-weight: bold; }
+        .total-row td { font-weight: bold; border-top: 2px solid var(--pico-muted-border-color); }
+    </style>
+</head>
+<body>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

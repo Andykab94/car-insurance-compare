@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>📊 对比结果</h1>
+
+<p>
+    <strong>车型：</strong>{{ result.vehicle.category }}
+    {% if car_price %} | <strong>车价：</strong>¥{{ "{:,.0f}".format(car_price) }}{% endif %}
+</p>
+
+<h2>🔒 交强险（统一费率）</h2>
+<table>
+    <tr><td>基准保费</td><td><strong>¥{{ result.compulsory.base_premium }}</strong></td></tr>
+</table>
+
+<h2>💰 商业险对比</h2>
+<table class="compare">
+    <thead>
+        <tr>
+            <th>保险公司</th>
+            {% for c in coverages_requested %}
+            <th>{{ c }}</th>
+            {% endfor %}
+            <th>合计</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for company in result.commercial.companies %}
+        <tr>
+            <td>{{ company.name }}</td>
+            {% for cov in company.coverages %}
+            <td>¥{{ "{:,.0f}".format(cov.premium) }}<br><small>{{ cov.limit }}</small></td>
+            {% endfor %}
+            <td class="total-row">¥{{ "{:,.0f}".format(company.total) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if result.commercial.companies %}
+<p>🏆 <strong>最优惠：</strong>{{ result.commercial.companies[0].name }}
+   — 商业险合计 ¥{{ "{:,.0f}".format(result.commercial.companies[0].total) }}</p>
+{% endif %}
+
+<p><small>⚠️ 以上报价为示例数据，实际保费以保险公司出单为准。</small></p>
+
+<a href="/">← 返回重新对比</a>
+{% endblock %}
