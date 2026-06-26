@@ -15,6 +15,6 @@ if %errorlevel%==0 (
 )
 
 :: 打开浏览器
-start "" "http://localhost:3000/"
+start "" "http://localhost:3000/recommend"
 echo ✅ 浏览器已打开，访问 http://localhost:3000/
 pause
