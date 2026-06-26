@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>⚙️ 数据管理</h1>
+
+<h2>📋 数据库概览</h2>
+<table>
+    <tr><td>保险公司</td><td>{{ stats.companies }} 家</td></tr>
+    <tr><td>车型分类</td><td>{{ stats.vehicle_types }} 种</td></tr>
+    <tr><td>交强险费率</td><td>{{ stats.compulsory }} 条</td></tr>
+    <tr><td>商业险方案</td><td>{{ stats.commercial }} 条</td></tr>
+</table>
+
+<h2>🔍 爬虫状态</h2>
+<table>
+    <thead><tr><th>数据源</th><th>状态</th><th>最后更新</th></tr></thead>
+    <tbody>
+        {% for s in sources %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.status }}</td>
+            <td>{{ s.last_run or '未运行' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>
+    <button disabled>🔄 手动触发爬取</button>
+    <small>（MVP阶段暂不支持自动爬取，请手动更新 seed.py 数据）</small>
+</p>
+
+<a href="/">← 返回首页</a>
+{% endblock %}
