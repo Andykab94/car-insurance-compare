@@ -61,4 +61,6 @@ def init_db() -> None:
         );
     """)
     conn.commit()
+    from app.seed import seed_if_empty
+    seed_if_empty(conn)
     conn.close()
