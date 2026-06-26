@@ -1,18 +1,23 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>📊 对比结果</h1>
+<div class="mode-tabs">
+    <a href="/" role="button" class="active">手动对比</a>
+    <a href="/recommend" role="button">智能推荐</a>
+</div>
 
-<p>
-    <strong>车型：</strong>{{ result.vehicle.category }}
-    {% if car_price %} | <strong>车价：</strong>¥{{ "{:,.0f}".format(car_price) }}{% endif %}
+<div class="page-card">
+<h1>对比结果</h1>
+<p class="page-subtitle">
+    {{ result.vehicle.category }}
+    {% if car_price %} &nbsp;·&nbsp; 车价 ¥{{ "{:,.0f}".format(car_price) }}{% endif %}
 </p>
 
-<h2>🔒 交强险（统一费率）</h2>
+<h2>交强险（统一费率）</h2>
 <table>
     <tr><td>基准保费</td><td><strong>¥{{ result.compulsory.base_premium }}</strong></td></tr>
 </table>
 
-<h2>💰 商业险对比</h2>
+<h2>商业险对比</h2>
 <table class="compare">
     <thead>
         <tr>
@@ -37,11 +42,14 @@
 </table>
 
 {% if result.commercial.companies %}
-<p>🏆 <strong>最优惠：</strong>{{ result.commercial.companies[0].name }}
-   — 商业险合计 ¥{{ "{:,.0f}".format(result.commercial.companies[0].total) }}</p>
+<p class="mt-2">最优：<strong>{{ result.commercial.companies[0].name }}</strong>
+   — 商业险 ¥{{ "{:,.0f}".format(result.commercial.companies[0].total) }}</p>
 {% endif %}
+</div>
 
-<p><small>⚠️ 以上报价为示例数据，实际保费以保险公司出单为准。</small></p>
-
-<a href="/">← 返回重新对比</a>
+<p class="text-center mt-2">
+    <small>以上报价为示例数据，实际保费以保险公司出单为准</small>
+    &nbsp;·&nbsp;
+    <a href="/">返回重新对比</a>
+</p>
 {% endblock %}

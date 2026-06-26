@@ -5,8 +5,9 @@
     <a href="/recommend" role="button" class="active">智能推荐</a>
 </div>
 
+<div class="page-card">
 <h1>理赔场景模拟</h1>
-<p>选择一个事故场景，看看不同保险方案下你要自掏多少钱。</p>
+<p class="page-subtitle">选择一个事故场景，看看不同保险方案下你要自掏多少钱</p>
 
 <form hx-get="/recommend/claims-simulator/result"
       hx-target="#sim-result" hx-swap="innerHTML">
@@ -64,5 +65,7 @@
 <hr>
 <div id="sim-result"></div>
 
-<a href="/recommend">返回推荐</a>
+</div>
+
+<p class="text-center mt-2"><a href="/recommend">返回推荐</a></p>
 {% endblock %}

@@ -5,8 +5,9 @@
     <a href="/recommend" role="button" class="active">智能推荐</a>
 </div>
 
+<div class="page-card">
 <h1>智能推荐</h1>
-<p>填写车辆信息，系统自动为你推荐最优车险方案。</p>
+<p class="page-subtitle">填写车辆信息，系统自动为你推荐最优车险方案</p>
 
 <form action="/recommend/result" method="get">
     <fieldset>
@@ -75,6 +76,5 @@ document.body.addEventListener('setBudgetValue', function(e) {
 });
 </script>
 
-<hr>
-<p><small>系统会根据车龄、城市、里程和出险记录，自动推荐最适合你的险种组合。推荐基于中国车险行业通用规则，仅供参考。</small></p>
+</div>
 {% endblock %}

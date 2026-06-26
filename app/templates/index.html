@@ -5,12 +5,13 @@
     <a href="/recommend" role="button">智能推荐</a>
 </div>
 
-<h1>🚗 车险对比工具</h1>
-<p>选择车型和需要的险种，对比各保险公司报价。</p>
+<div class="page-card">
+<h1>🚗 手动对比</h1>
+<p class="page-subtitle">选择车型和险种，直接比对各公司报价</p>
 
 <form action="/compare" method="get">
     <fieldset>
-        <legend>📋 车辆信息</legend>
+        <legend>车辆信息</legend>
         <label>
             车型分类
             <select name="vehicle_type_id" required>
@@ -27,7 +28,7 @@
     </fieldset>
 
     <fieldset>
-        <legend>🛡️ 商业险选择</legend>
+        <legend>商业险选择</legend>
         {% for c in all_coverages %}
         <label>
             <input type="checkbox" name="coverage" value="{{ c }}" checked>
@@ -36,10 +37,13 @@
         {% endfor %}
     </fieldset>
 
-    <button type="submit">🔍 对比报价</button>
+    <button type="submit">对比报价</button>
 </form>
+</div>
 
-<hr>
-<p><small>💡 当前数据为示例数据，实际使用前请更新爬虫数据源。</small></p>
-<p><a href="/admin/scrape" role="button" class="secondary outline">⚙️ 数据管理</a></p>
+<p class="text-center mt-2">
+    <small>当前数据为示例数据</small>
+    &nbsp;·&nbsp;
+    <a href="/admin/scrape">数据管理</a>
+</p>
 {% endblock %}

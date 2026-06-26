@@ -12,6 +12,8 @@
 </article>
 {% endif %}
 
+<div class="page-card">
+
 <h1>你的专属车险方案</h1>
 <p>
     车龄{{ profile.car_age }}年 | {{ profile.city }} |
@@ -135,5 +137,9 @@
 </div>
 {% endif %}
 
-<a href="/recommend">重新推荐</a> | <a href="/">手动对比</a>
+</div>
+
+<p class="text-center mt-2">
+    <a href="/recommend">重新推荐</a> &nbsp;|&nbsp; <a href="/">手动对比</a>
+</p>
 {% endblock %}
