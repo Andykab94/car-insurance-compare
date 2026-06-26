@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mode-tabs">
+    <a href="/" role="button">手动对比</a>
+    <a href="/recommend" role="button" class="active">智能推荐</a>
+</div>
+
+<h1>你的专属车险方案</h1>
+<p>
+    车龄{{ profile.car_age }}年 | {{ profile.city }} |
+    年{{ profile.annual_mileage }}公里 |
+    {% if profile.has_accident_history %}有出险记录{% else %}无出险记录{% endif %} |
+    预算 ¥{{ "{:,.0f}".format(profile.budget) }}
+    {% if car_price %} | 车价 ¥{{ "{:,.0f}".format(car_price) }}{% endif %}
+</p>
+
+<!-- 系统警告 -->
+{% for w in result.warnings %}
+<article class="rec-card warning-card">
+    <strong>通知：</strong>{{ w.reason }}
+</article>
+{% endfor %}
+
+<!-- 推荐购买 -->
+{% if result.recommended %}
+<h2>推荐购买</h2>
+{% for rec in result.recommended if rec.priority > 0 %}
+<article class="rec-card recommended">
+    <h3>{{ rec.coverage_type }} <small>{{ rec.liability_limit }}</small></h3>
+    <p>{{ rec.reason }}</p>
+</article>
+{% endfor %}
+{% endif %}
+
+<!-- 可选 -->
+{% if result.optional %}
+<h2>可以考虑</h2>
+{% for rec in result.optional %}
+<article class="rec-card optional">
+    <h3>{{ rec.coverage_type }}</h3>
+    <p>{{ rec.reason }}</p>
+    {% if rec.estimated_premium %}
+    <small>预估保费：约 ¥{{ "{:,.0f}".format(rec.estimated_premium) }}</small>
+    {% endif %}
+</article>
+{% endfor %}
+{% endif %}
+
+<!-- 不建议 -->
+{% if result.skip %}
+<h2>不建议购买</h2>
+{% for rec in result.skip %}
+<article class="rec-card skip">
+    <h3>{{ rec.coverage_type }}</h3>
+    <p>{{ rec.reason }}</p>
+</article>
+{% endfor %}
+{% endif %}
+
+<!-- 预算摘要 -->
+<div class="budget-summary">
+    <h2>预算分析</h2>
+    <table>
+        <tr><td>总预算</td><td><strong>¥{{ "{:,.0f}".format(profile.budget) }}</strong></td></tr>
+        <tr><td>推荐方案预估</td><td><strong>¥{{ "{:,.0f}".format(allocation.total_estimated) }}</strong></td></tr>
+        <tr><td>剩余预算</td><td>¥{{ "{:,.0f}".format(allocation.remaining_budget) }}</td></tr>
+    </table>
+    {% if allocation.warning %}
+    <p class="budget-note">{{ allocation.warning }}</p>
+    {% endif %}
+</div>
+
+<!-- 公司排名 -->
+{% if companies %}
+<h2>最适合你的保险公司</h2>
+<table class="compare">
+    <thead>
+        <tr>
+            <th>排名</th>
+            <th>公司</th>
+            <th>综合评分</th>
+            <th>预估保费</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in companies[:3] %}
+        <tr>
+            <td>{% if loop.index == 1 %}1{% elif loop.index == 2 %}2{% else %}3{% endif %}</td>
+            <td>{{ c.name }}</td>
+            <td>{{ c.score }}/10</td>
+            <td>¥{{ "{:,.0f}".format(c.total_premium) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<p><small>以上推荐基于中国车险行业通用规则，仅供参考。实际投保请以保险公司出单和条款为准。</small></p>
+
+<a href="/recommend">重新推荐</a> | <a href="/">手动对比</a>
+{% endblock %}

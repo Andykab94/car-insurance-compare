@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from starlette.templating import Jinja2Templates
 
 from app.database import init_db
-from app.routes import home, compare, data_mgmt
+from app.routes import home, compare, data_mgmt, recommend
 
 # 初始化数据库（首次运行自动创建表+种子数据）
 init_db()
@@ -20,3 +20,4 @@ app.state.templates = Jinja2Templates(directory=str(templates_dir))
 app.include_router(home.router)
 app.include_router(compare.router)
 app.include_router(data_mgmt.router)
+app.include_router(recommend.router)

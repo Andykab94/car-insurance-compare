@@ -59,6 +59,21 @@ def init_db() -> None:
             vehicle_info    TEXT NOT NULL,
             compared_at     TEXT DEFAULT (datetime('now','localtime'))
         );
+
+        CREATE TABLE IF NOT EXISTS city_tiers (
+            id      INTEGER PRIMARY KEY AUTOINCREMENT,
+            name    TEXT NOT NULL UNIQUE,
+            tier    TEXT NOT NULL,
+            region  TEXT NOT NULL DEFAULT '其他'
+        );
+
+        CREATE TABLE IF NOT EXISTS recommendation_history (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            profile_json    TEXT NOT NULL,
+            result_json     TEXT NOT NULL,
+            selected_plan   TEXT,
+            created_at      TEXT DEFAULT (datetime('now','localtime'))
+        );
     """)
     conn.commit()
     from app.seed import seed_if_empty
