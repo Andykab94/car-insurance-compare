@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mode-tabs">
+    <a href="/" role="button">手动对比</a>
+    <a href="/recommend" role="button" class="active">智能推荐</a>
+</div>
+
+<h1>理赔场景模拟</h1>
+<p>选择一个事故场景，看看不同保险方案下你要自掏多少钱。</p>
+
+<form hx-get="/recommend/claims-simulator/result"
+      hx-target="#sim-result" hx-swap="innerHTML">
+    <fieldset>
+        <legend>事故信息</legend>
+        <div class="grid">
+            <label>
+                事故类型
+                <select name="accident_type" required>
+                    <option value="">-- 请选择 --</option>
+                    <option value="rear_end" {% if preset_type == 'rear_end' %}selected{% endif %}>追尾他人车辆</option>
+                    <option value="hit_pedestrian" {% if preset_type == 'hit_pedestrian' %}selected{% endif %}>撞伤行人</option>
+                    <option value="self_ignition" {% if preset_type == 'self_ignition' %}selected{% endif %}>车辆自燃</option>
+                    <option value="flood" {% if preset_type == 'flood' %}selected{% endif %}>暴雨淹车</option>
+                    <option value="parking_scratch" {% if preset_type == 'parking_scratch' %}selected{% endif %}>停车被刮</option>
+                </select>
+            </label>
+            <label>
+                总损失金额（元）
+                <input type="number" name="total_loss" placeholder="例如 80000" min="100" step="1000" required>
+            </label>
+        </div>
+        <div class="grid">
+            <label>
+                车辆购买价（元，选填）
+                <input type="number" name="car_price" placeholder="例如 150000" min="0" step="1000"
+                       value="{{ preset_car_price or '' }}">
+            </label>
+            <label>
+                三者险保额
+                <select name="liability_limit">
+                    <option value="50万">50万</option>
+                    <option value="100万" selected>100万</option>
+                    <option value="150万" {% if preset_limit == '150万' %}selected{% endif %}>150万</option>
+                    <option value="200万">200万</option>
+                </select>
+            </label>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>已选险种</legend>
+        {% for c in all_coverages %}
+        <label>
+            <input type="checkbox" name="coverage" value="{{ c }}"
+                   {% if c in preset_coverages %}checked{% endif %}>
+            {{ c }}
+        </label>
+        {% endfor %}
+    </fieldset>
+
+    <button type="submit">计算理赔</button>
+</form>
+
+<hr>
+<div id="sim-result"></div>
+
+<a href="/recommend">返回推荐</a>
+{% endblock %}

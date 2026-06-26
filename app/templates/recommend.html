@@ -45,13 +45,35 @@
             </label>
             <label>
                 年度预算（元）
-                <input type="number" name="budget" placeholder="例如 4000" min="500" step="500" required>
+                <div class="budget-input-row">
+                    <input type="number" id="budget-input" name="budget"
+                           placeholder="例如 4000 或点右边按钮自动推荐"
+                           min="500" step="500" required
+                           style="flex:1;">
+                    <button type="button" class="secondary"
+                            hx-get="/recommend/suggest-budget"
+                            hx-include="[name='car_price'],[name='city'],[name='car_age']"
+                            hx-target="#budget-suggestion-area"
+                            hx-swap="innerHTML">
+                        帮我推荐预算
+                    </button>
+                </div>
+                <div id="budget-suggestion-area"></div>
             </label>
         </div>
     </fieldset>
 
     <button type="submit">获取推荐方案</button>
 </form>
+
+<script>
+document.body.addEventListener('setBudgetValue', function(e) {
+    var input = document.getElementById('budget-input');
+    if (input && e.detail.value) {
+        input.value = e.detail.value;
+    }
+});
+</script>
 
 <hr>
 <p><small>系统会根据车龄、城市、里程和出险记录，自动推荐最适合你的险种组合。推荐基于中国车险行业通用规则，仅供参考。</small></p>

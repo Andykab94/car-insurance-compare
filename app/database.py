@@ -76,6 +76,16 @@ def init_db() -> None:
         );
     """)
     conn.commit()
+
+    # 迁移：为已有 recommendation_history 表添加 share_id 列
+    try:
+        conn.execute(
+            "ALTER TABLE recommendation_history ADD COLUMN share_id TEXT UNIQUE"
+        )
+        conn.commit()
+    except Exception:
+        pass  # 列已存在或表尚不存在
+
     from app.seed import seed_if_empty
     seed_if_empty(conn)
     conn.close()

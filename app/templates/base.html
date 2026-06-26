@@ -38,6 +38,28 @@
 
         /* Grid helper */
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        /* Budget suggestion */
+        .budget-input-row { display: flex; gap: 0.5rem; align-items: flex-end; }
+        .suggest-card { margin: 0.5rem 0; padding: 0.75rem 1rem; border-radius: 8px; border-left: 4px solid var(--pico-color-blue-500); background: #f0f4ff; }
+        .suggest-card .suggest-range { font-size: 1.1rem; font-weight: bold; color: var(--pico-color-blue-600); margin-bottom: 0.2rem; }
+
+        /* Coverage comparison table */
+        .coverage-breakdown td.cell-cheapest { background: #e6ffe6; color: #1a7a1a; font-weight: bold; }
+        .coverage-breakdown td.cell-priciest { background: #ffe6e6; color: #c00; }
+
+        /* Share section */
+        .share-banner { margin-bottom: 1.5rem; padding: 0.75rem 1rem; background: #fff8e1; border: 1px solid var(--pico-color-amber-300); border-radius: 8px; }
+        .share-section { margin-top: 2rem; padding: 1rem; border: 1px solid var(--pico-muted-border-color); border-radius: 8px; background: var(--pico-card-background); }
+        .share-url-row { display: flex; gap: 0.5rem; align-items: center; margin: 0.5rem 0; }
+        .share-url-row input { font-size: 0.85rem; font-family: monospace; }
+
+        /* Claims simulator */
+        .sim-result-card { margin-bottom: 1rem; padding: 1rem; border: 1px solid var(--pico-muted-border-color); border-radius: 8px; }
+        .sim-result-card h4 { margin-top: 0; }
+        .out-of-pocket { font-size: 1.2rem; font-weight: bold; }
+        .out-of-pocket.good { color: var(--pico-color-green-500); }
+        .out-of-pocket.bad { color: var(--pico-color-red-500); }
     </style>
 </head>
 <body>

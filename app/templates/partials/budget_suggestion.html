@@ -1,0 +1,9 @@
+<article class="suggest-card">
+    <p class="suggest-range">建议预算：{{ suggestion.low_fmt }} - {{ suggestion.high_fmt }} 元/年</p>
+    <small>推荐中间值：约 {{ suggestion.mid_fmt }} 元</small>
+    <ul>
+        {% for reason in suggestion.reasons %}
+        <li><small>{{ reason }}</small></li>
+        {% endfor %}
+    </ul>
+</article>

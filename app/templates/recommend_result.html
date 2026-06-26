@@ -5,6 +5,13 @@
     <a href="/recommend" role="button" class="active">智能推荐</a>
 </div>
 
+{% if is_shared %}
+<article class="share-banner">
+    <p>这是 <strong>{{ days_ago }}天前</strong> 生成的方案，数据可能已更新。
+       <a href="/recommend">重新生成最新方案</a></p>
+</article>
+{% endif %}
+
 <h1>你的专属车险方案</h1>
 <p>
     车龄{{ profile.car_age }}年 | {{ profile.city }} |
@@ -95,7 +102,38 @@
 </table>
 {% endif %}
 
+<!-- 逐险种比价（懒加载） -->
+{% if selected_types and coverage_query %}
+<div hx-get="/recommend/coverage-comparison?{{ coverage_query | safe }}"
+     hx-trigger="load"
+     hx-swap="innerHTML"
+     style="margin-top: 2rem;">
+    <p aria-busy="true">正在加载逐险种对比...</p>
+</div>
+{% endif %}
+
+<!-- 理赔模拟入口 -->
+<div style="margin-top: 2rem; text-align: center;">
+    <a href="/recommend/claims-simulator?{{ coverage_query | safe }}{% if car_price %}&car_price={{ car_price }}{% endif %}&liability_limit={{ allocation.coverages_in_budget[0].liability_limit if allocation.coverages_in_budget and allocation.coverages_in_budget[0].liability_limit else '100万' }}"
+       role="button" class="secondary">
+        模拟理赔场景 看看自付多少
+    </a>
+</div>
+
 <p><small>以上推荐基于中国车险行业通用规则，仅供参考。实际投保请以保险公司出单和条款为准。</small></p>
+
+{% if share_id %}
+<div class="share-section">
+    <h3>分享此方案</h3>
+    <div class="share-url-row">
+        <input id="share-url" type="text" readonly
+               value="http://localhost:3000/recommend/share/{{ share_id }}">
+        <button onclick="navigator.clipboard.writeText(document.getElementById('share-url').value)"
+                class="secondary">复制链接</button>
+    </div>
+    <small>将此链接发送给他人，即可查看你生成的推荐方案。</small>
+</div>
+{% endif %}
 
 <a href="/recommend">重新推荐</a> | <a href="/">手动对比</a>
 {% endblock %}

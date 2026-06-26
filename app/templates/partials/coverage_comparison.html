@@ -1,0 +1,26 @@
+<h2>逐险种价格明细</h2>
+<table class="compare coverage-breakdown">
+    <thead>
+        <tr>
+            <th>保险公司</th>
+            {% for cov_name in coverage_names %}
+            <th>{{ cov_name }}</th>
+            {% endfor %}
+            <th>合计</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in rows %}
+        <tr>
+            <td>{{ row.name }}</td>
+            {% for cell in row.cells %}
+            <td class="{{ 'cell-cheapest' if cell.is_cheapest else '' }}{{ 'cell-priciest' if cell.is_priciest and not cell.is_cheapest else '' }}">
+                ¥{{ "{:,.0f}".format(cell.premium) }}
+            </td>
+            {% endfor %}
+            <td class="total-row">¥{{ "{:,.0f}".format(row.total) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p><small>绿色 = 该险种最低价 | 红色 = 该险种最高价</small></p>

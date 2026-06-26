@@ -1,0 +1,33 @@
+<h2>理赔模拟结果</h2>
+<p><strong>事故：</strong>{{ accident_label }} | <strong>总损失：</strong>¥{{ "{:,.0f}".format(total_loss) }}</p>
+
+{% for sim in simulations %}
+<div class="sim-result-card" style="{% if sim.is_best %}border: 2px solid var(--pico-color-green-500); background: #f0faf0;{% endif %}">
+    <h4>
+        {% if sim.is_best %}🏆 {% endif %}{{ sim.plan_label }}
+        {% if sim.is_best %}<small>（最优方案）</small>{% endif %}
+    </h4>
+
+    <table>
+        <thead>
+            <tr><th>险种</th><th>赔付金额</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+            {% for p in sim.payouts %}
+            <tr>
+                <td>{{ p.coverage_name }}</td>
+                <td>{% if p.pays > 0 %}¥{{ "{:,.0f}".format(p.pays) }}{% else %}—{% endif %}</td>
+                <td><small>{{ p.note }}</small></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="out-of-pocket {{ 'good' if sim.out_of_pocket == 0 else 'bad' }}">
+        保险共赔付：¥{{ "{:,.0f}".format(sim.total_insured_pays) }} |
+        你自付：¥{{ "{:,.0f}".format(sim.out_of_pocket) }}
+    </div>
+</div>
+{% endfor %}
+
+<p><small>以上为基于保险规则的估算。实际理赔金额以保险公司定损和条款为准。</small></p>
